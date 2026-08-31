@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINTER ARC | Become better than yesterday.</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="sidebar glass" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-snowflake"></i></div>
+                <div class="logo-text">
+                    <h2>WINTER ARC</h2>
+                    <span class="tagline">Level Up</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-house"></i><span>Dashboard</span>
+                </a>
+                <a href="#checkin" class="nav-item" data-target="checkin">
+                    <i class="fa-solid fa-square-check"></i><span>Daily Check-in</span>
+                </a>
+                <a href="#habits" class="nav-item" data-target="habits">
+                    <i class="fa-solid fa-list-check"></i><span>Habits</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-target="analytics">
+                    <i class="fa-solid fa-chart-pie"></i><span>Analytics</span>
+                </a>
+                <a href="#goals" class="nav-item" data-target="goals">
+                    <i class="fa-solid fa-bullseye"></i><span>Goals</span>
+                </a>
+                <a href="#journal" class="nav-item" data-target="journal">
+                    <i class="fa-solid fa-book-open"></i><span>Journal</span>
+                </a>
+                <a href="#achievements" class="nav-item" data-target="achievements">
+                    <i class="fa-solid fa-trophy"></i><span>Achievements</span>
+                </a>
+                <a href="#settings" class="nav-item" data-target="settings">
+                    <i class="fa-solid fa-gear"></i><span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-level-mini">
+                    <div class="level-badge" id="sidebar-level">Lvl 1</div>
+                    <div class="mini-progress">
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" id="sidebar-xp-bar" style="width: 0%"></div>
+                        </div>
+                        <span id="sidebar-xp-text">0 / 100 XP</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <a href="#dashboard" class="mobile-nav-item active" data-target="dashboard"><i class="fa-solid fa-house"></i><span>Home</span></a>
+            <a href="#checkin" class="mobile-nav-item" data-target="checkin"><i class="fa-solid fa-square-check"></i><span>Check-in</span></a>
+            <a href="#habits" class="mobile-nav-item" data-target="habits"><i class="fa-solid fa-list-check"></i><span>Habits</span></a>
+            <a href="#analytics" class="mobile-nav-item" data-target="analytics"><i class="fa-solid fa-chart-pie"></i><span>Stats</span></a>
+            <a href="#settings" class="mobile-nav-item" data-target="settings"><i class="fa-solid fa-bars"></i><span>More</span></a>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-bar">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="icon-btn mobile-only"><i class="fa-solid fa-bars"></i></button>
+                    <div class="greeting-container">
+                        <h1 id="greeting-title">Welcome Back, Challenger</h1>
+                        <p id="current-date-display">Monday, August 31, 2026</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="streak-badge-header">
+                        <i class="fa-solid fa-fire text-warning"></i>
+                        <span id="header-streak-count">0</span> Day Streak
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.hash='#checkin'">
+                        <i class="fa-solid fa-plus"></i> Today's Check-in
+                    </button>
+                </div>
+            </header>
+
+            <!-- PAGES CONTAINER -->
+            <div class="pages-wrapper">
+
+                <!-- 1. DASHBOARD PAGE -->
+                <section id="dashboard-page" class="page active">
+                    <!-- Hero Section -->
+                    <div class="hero-card glass">
+                        <div class="hero-content">
+                            <div class="hero-tag">WINTER ARC CHALLENGE</div>
+                            <h2>"Become better than yesterday."</h2>
+                            <p id="hero-subtitle">Day 1 of 90 • Forge your ultimate self through relentless discipline.</p>
+                            <div class="hero-stats-row">
+                                <div class="hero-stat-pill">
+                                    <i class="fa-solid fa-calendar-days text-primary"></i>
+                                    <span>Day <strong id="hero-day-num">1</strong> / <span id="hero-total-days">90</span></span>
+                                </div>
+                                <div class="hero-stat-pill">
+                                    <i class="fa-solid fa-bolt text-warning"></i>
+                                    <span>XP: <strong id="hero-xp">0</strong></span>
+                                </div>
+                                <div class="hero-stat-pill">
+                                    <i class="fa-solid fa-shield-halved text-success"></i>
+                                    <span>Rank: <strong id="hero-rank">Beginner</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-progress-ring-container">
+                            <div class="circular-progress" id="hero-circular-progress" style="--progress: 0deg;">
+                                <div class="inner-circle">
+                                    <span id="hero-progress-pct">0%</span>
+                                    <small>Progress</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quote Banner -->
+                    <div class="quote-card glass">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        <div class="quote-text-container">
+                            <p id="daily-quote">"Discipline beats motivation every single time."</p>
+                            <span id="quote-author">— Winter Arc Codex</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Metrics Grid -->
+                    <div class="dashboard-grid">
+                        <div class="metric-card glass">
+                            <div class="metric-icon bg-primary-glow"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="metric-info">
+                                <span>Today's Score</span>
+                                <h3 id="dash-today-score">0 / 100</h3>
+                                <div class="badge-status" id="dash-score-status">No Data</div>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon bg-warning-glow"><i class="fa-solid fa-fire"></i></div>
+                            <div class="metric-info">
+                                <span>Current Streak</span>
+                                <h3 id="dash-current-streak">0 Days</h3>
+                                <small>Keep the flame alive</small>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon bg-success-glow"><i class="fa-solid fa-trophy"></i></div>
+                            <div class="metric-info">
+                                <span>Best Streak</span>
+                                <h3 id="dash-best-streak">0 Days</h3>
+                                <small>Personal Record</small>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon bg-info-glow"><i class="fa-solid fa-star"></i></div>
+                            <div class="metric-info">
+                                <span>Total XP</span>
+                                <h3 id="dash-total-xp">0 XP</h3>
+                                <small id="dash-next-level">Next Lvl: 100 XP</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Habits Status & Quick Overview -->
+                    <div class="dashboard-split-grid">
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Today's Core Habits</h3>
+                                <a href="#habits" class="text-link">Manage Habits</a>
+                            </div>
+                            <div class="habit-status-list" id="dash-habits-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <div class="card glass">
+                            <div class="card-header">
+                                <h3>Activity Heatmap (Last 90 Days)</h3>
+                                <a href="#analytics" class="text-link">Full Stats</a>
+                            </div>
+                            <div class="heatmap-container" id="dash-heatmap">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="heatmap-legend">
+                                <span>Less</span>
+                                <div class="legend-box level-0"></div>
+                                <div class="legend-box level-1"></div>
+                                <div class="legend-box level-2"></div>
+                                <div class="legend-box level-3"></div>
+                                <div class="legend-box level-4"></div>
+                                <span>More</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. DAILY CHECK-IN PAGE -->
+                <section id="checkin-page" class="page">
+                    <div class="page-header">
+                        <h2>Daily Check-in</h2>
+                        <p>Log your daily metrics to calculate your score, XP, and secure your streak.</p>
+                    </div>
+
+                    <form id="checkin-form" class="checkin-form">
+                        <div class="form-date-banner glass">
+                            <div class="date-selector-group">
+                                <label for="checkin-date-input"><i class="fa-solid fa-calendar"></i> Log Date:</label>
+                                <input type="date" id="checkin-date-input" class="form-control">
+                            </div>
+                            <div class="status-indicator-tag" id="checkin-status-badge">New Entry for Today</div>
+                        </div>
+
+                        <!-- Sleep Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-moon text-primary"></i> Sleep & Rest</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Sleep Duration (Hours)</label>
+                                    <input type="number" step="0.5" min="0" max="24" id="sleep-duration" class="form-control" placeholder="e.g. 7.5">
+                                </div>
+                                <div class="form-group">
+                                    <label>Bedtime</label>
+                                    <input type="time" id="bed-time" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Wake-up Time</label>
+                                    <input type="time" id="wake-time" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Physical Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-dumbbell text-success"></i> Physical & Fitness</h3>
+                            <div class="form-grid">
+                                <div class="form-group checkbox-group">
+                                    <label class="switch-container">
+                                        <input type="checkbox" id="workout-completed">
+                                        <span class="slider"></span>
+                                        <span class="label-text">Workout Completed</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Workout Duration (Minutes)</label>
+                                    <input type="number" min="0" id="workout-duration" class="form-control" placeholder="e.g. 60">
+                                </div>
+                                <div class="form-group">
+                                    <label>Step Count</label>
+                                    <input type="number" min="0" id="step-count" class="form-control" placeholder="e.g. 10000">
+                                </div>
+                                <div class="form-group">
+                                    <label>Water Intake (Litres)</label>
+                                    <input type="number" step="0.1" min="0" id="water-intake" class="form-control" placeholder="e.g. 3.0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Productivity Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-briefcase text-info"></i> Productivity & Mind</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Study / Work Duration (Hours)</label>
+                                    <input type="number" step="0.5" min="0" id="study-duration" class="form-control" placeholder="e.g. 4">
+                                </div>
+                                <div class="form-group">
+                                    <label>Reading Duration (Minutes)</label>
+                                    <input type="number" min="0" id="reading-duration" class="form-control" placeholder="e.g. 30">
+                                </div>
+                                <div class="form-group">
+                                    <label>Meditation Duration (Minutes)</label>
+                                    <input type="number" min="0" id="meditation-duration" class="form-control" placeholder="e.g. 15">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lifestyle Control Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-shield-halved text-warning"></i> Lifestyle & Discipline</h3>
+                            <div class="form-grid">
+                                <div class="form-group checkbox-group">
+                                    <label class="switch-container">
+                                        <input type="checkbox" id="no-junk-food" checked>
+                                        <span class="slider"></span>
+                                        <span class="label-text">No Junk Food</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>Social Media / Screen Time (Hours)</label>
+                                    <input type="number" step="0.5" min="0" id="screen-time" class="form-control" placeholder="e.g. 1.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mental Metrics Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-brain text-primary"></i> Mental Check</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Mood (1 to 10): <span id="mood-val">7</span></label>
+                                    <input type="range" min="1" max="10" value="7" id="mood-range" class="form-range">
+                                </div>
+                                <div class="form-group">
+                                    <label>Energy (1 to 10): <span id="energy-val">7</span></label>
+                                    <input type="range" min="1" max="10" value="7" id="energy-range" class="form-range">
+                                </div>
+                                <div class="form-group">
+                                    <label>Stress (1 to 10): <span id="stress-val">3</span></label>
+                                    <input type="range" min="1" max="10" value="3" id="stress-range" class="form-range">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reflection Section -->
+                        <div class="form-section glass">
+                            <h3><i class="fa-solid fa-feather text-success"></i> Daily Reflection</h3>
+                            <div class="form-grid full-width">
+                                <div class="form-group">
+                                    <label>What went well today?</label>
+                                    <textarea id="ref-good" class="form-control" rows="2" placeholder="Captured successes..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>What could be improved?</label>
+                                    <textarea id="ref-bad" class="form-control" rows="2" placeholder="Areas of friction..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Biggest Win</label>
+                                    <input type="text" id="ref-win" class="form-control" placeholder="Your crowning moment today">
+                                </div>
+                                <div class="form-group">
+                                    <label>Tomorrow's #1 Priority</label>
+                                    <input type="text" id="ref-priority" class="form-control" placeholder="The single most important task">
+                                </div>
+                                <div class="form-group">
+                                    <label>Overall Day Rating (1–10): <span id="day-rating-val">8</span></label>
+                                    <input type="range" min="1" max="10" value="8" id="day-rating" class="form-range">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg btn-glow">
+                                <i class="fa-solid fa-floppy-disk"></i> SAVE TODAY'S PROGRESS
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 3. HABIT TRACKER PAGE -->
+                <section id="habits-page" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h2>Habit Tracker</h2>
+                            <p>Build unshakeable daily routines. Check them off as you conquer them.</p>
+                        </div>
+                        <button class="btn btn-primary" id="open-add-habit-modal">
+                            <i class="fa-solid fa-plus"></i> Add Custom Habit
+                        </button>
+                    </div>
+
+                    <div class="habits-summary-row glass">
+                        <div class="habit-stat-box">
+                            <span>Today's Completion</span>
+                            <h3 id="habit-completion-pct">0%</h3>
+                        </div>
+                        <div class="habit-stat-box">
+                            <span>Active Habits</span>
+                            <h3 id="habit-active-count">0</h3>
+                        </div>
+                        <div class="habit-stat-box">
+                            <span>Completed Today</span>
+                            <h3 id="habit-completed-today-count">0 / 0</h3>
+                        </div>
+                    </div>
+
+                    <div class="habits-container" id="habits-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 4. ANALYTICS PAGE -->
+                <section id="analytics-page" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h2>Performance Analytics</h2>
+                            <p>Deep-dive into your Winter Arc data, trends, and statistics.</p>
+                        </div>
+                        <div class="date-range-selector">
+                            <button class="range-btn active" data-range="7">7 Days</button>
+                            <button class="range-btn" data-range="30">30 Days</button>
+                            <button class="range-btn" data-range="90">90 Days</button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="stats-overview-grid">
+                        <div class="stat-card glass">
+                            <span>Average Score</span>
+                            <h3 id="stat-avg-score">0</h3>
+                        </div>
+                        <div class="stat-card glass">
+                            <span>Best Day Score</span>
+                            <h3 id="stat-best-score">0</h3>
+                        </div>
+                        <div class="stat-card glass">
+                            <span>Total Workout Minutes</span>
+                            <h3 id="stat-total-workout">0m</h3>
+                        </div>
+                        <div class="stat-card glass">
+                            <span>Total Study Hours</span>
+                            <h3 id="stat-total-study">0h</h3>
+                        </div>
+                        <div class="stat-card glass">
+                            <span>Average Sleep</span>
+                            <h3 id="stat-avg-sleep">0h</h3>
+                        </div>
+                        <div class="stat-card glass">
+                            <span>Challenge Completion</span>
+                            <h3 id="stat-challenge-pct">0%</h3>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-card glass">
+                            <h3>Daily Score Trend</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="scoreChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Habit Completion Breakdown</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="habitChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Sleep Duration Trend (Hours)</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="sleepChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Study & Work Hours Trend</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="studyChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Mood vs Productivity</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="moodChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Full Activity Heatmap</h3>
+                            <div class="heatmap-container-large" id="large-heatmap"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. GOALS PAGE -->
+                <section id="goals-page" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h2>Goals & Milestones</h2>
+                            <p>Set clear targets across fitness, career, and personal growth.</p>
+                        </div>
+                        <button class="btn btn-primary" id="open-add-goal-modal">
+                            <i class="fa-solid fa-plus"></i> New Goal
+                        </button>
+                    </div>
+
+                    <div class="goals-filter-bar">
+                        <button class="filter-btn active" data-filter="all">All Goals</button>
+                        <button class="filter-btn" data-filter="active">In Progress</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div class="goals-grid" id="goals-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 6. JOURNAL PAGE -->
+                <section id="journal-page" class="page">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h2>Daily Journal</h2>
+                            <p>Capture your thoughts, lessons, and victories along the journey.</p>
+                        </div>
+                        <button class="btn btn-primary" id="open-add-journal-modal">
+                            <i class="fa-solid fa-pen-nib"></i> New Entry
+                        </button>
+                    </div>
+
+                    <div class="journal-search-bar glass">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="journal-search-input" placeholder="Search journal entries by title or content...">
+                    </div>
+
+                    <div class="journal-feed" id="journal-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 7. ACHIEVEMENTS PAGE -->
+                <section id="achievements-page" class="page">
+                    <div class="page-header">
+                        <h2>Achievements & Badges</h2>
+                        <p>Unlock legendary status as you push your limits through the Winter Arc.</p>
+                    </div>
+
+                    <div class="achievements-progress-banner glass">
+                        <div class="ach-prog-info">
+                            <span>Achievements Unlocked</span>
+                            <h3 id="achievement-unlocked-count">0 / 10</h3>
+                        </div>
+                        <div class="progress-bar-container large">
+                            <div class="progress-fill" id="achievement-progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="achievements-grid" id="achievements-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 8. SETTINGS PAGE -->
+                <section id="settings-page" class="page">
+                    <div class="page-header">
+                        <h2>Challenge Settings</h2>
+                        <p>Configure your Winter Arc parameters, targets, and data storage.</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="card glass">
+                            <h3>Profile & Targets</h3>
+                            <form id="settings-form" class="settings-form">
+                                <div class="form-group">
+                                    <label>Challenger Name</label>
+                                    <input type="text" id="settings-name" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Challenge Start Date</label>
+                                    <input type="date" id="settings-start-date" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Challenge Duration (Days)</label>
+                                    <select id="settings-duration" class="form-control">
+                                        <option value="30">30 Days</option>
+                                        <option value="60">60 Days</option>
+                                        <option value="75">75 Days</option>
+                                        <option value="90">90 Days</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Daily Water Target (Litres)</label>
+                                    <input type="number" step="0.1" id="settings-water" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Daily Step Target</label>
+                                    <input type="number" id="settings-steps" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Daily Study Target (Hours)</label>
+                                    <input type="number" step="0.5" id="settings-study" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Daily Reading Target (Mins)</label>
+                                    <input type="number" id="settings-reading" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Sleep Target (Hours)</label>
+                                    <input type="number" step="0.5" id="settings-sleep" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+
+                        <div class="card glass">
+                            <h3>Data Management</h3>
+                            <p class="settings-desc">Export your progress as a backup, restore from backup, load demo test data, or reset everything.</p>
+                            
+                            <div class="data-action-buttons">
+                                <button class="btn btn-outline" id="btn-export-data">
+                                    <i class="fa-solid fa-download"></i> Export Data (JSON)
+                                </button>
+                                <label class="btn btn-outline file-input-label">
+                                    <i class="fa-solid fa-upload"></i> Import Data
+                                    <input type="file" id="btn-import-file" accept=".json" style="display: none;">
+                                </label>
+                                <button class="btn btn-warning" id="btn-demo-data">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Load 30-Day Demo Data
+                                </button>
+                                <button class="btn btn-danger" id="btn-reset-data">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> Reset All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALS -->
+
+    <!-- Add/Edit Habit Modal -->
+    <div class="modal-backdrop" id="habit-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="habit-modal-title">Add Custom Habit</h3>
+                <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="habit-form">
+                <input type="hidden" id="habit-edit-id">
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" id="habit-name" class="form-control" required placeholder="e.g. Cold Shower">
+                </div>
+                <div class="form-group">
+                    <label>Category Icon (FontAwesome class)</label>
+                    <input type="text" id="habit-icon" class="form-control" value="fa-solid fa-check" placeholder="fa-solid fa-dumbbell">
+                </div>
+                <div class="form-group">
+                    <label>XP Reward</label>
+                    <input type="number" id="habit-xp" class="form-control" value="15" min="5" max="100">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Goal Modal -->
+    <div class="modal-backdrop" id="goal-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="goal-modal-title">Create New Goal</h3>
+                <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="goal-form">
+                <input type="hidden" id="goal-edit-id">
+                <div class="form-group">
+                    <label>Goal Title</label>
+                    <input type="text" id="goal-title" class="form-control" required placeholder="e.g. Lose 5 kg">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="goal-category" class="form-control">
+                        <option value="Fitness">Fitness</option>
+                        <option value="Study">Study</option>
+                        <option value="Career">Career</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Reading">Reading</option>
+                        <option value="Health">Health</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Target Value</label>
+                        <input type="number" step="0.1" id="goal-target" class="form-control" required placeholder="5">
+                    </div>
+                    <div class="form-group">
+                        <label>Current Value</label>
+                        <input type="number" step="0.1" id="goal-current" class="form-control" value="0" required placeholder="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Unit (e.g. kg, books, hrs)</label>
+                        <input type="text" id="goal-unit" class="form-control" placeholder="kg">
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline</label>
+                        <input type="date" id="goal-deadline" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="goal-desc" class="form-control" rows="2" placeholder="Why is this goal important?"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Journal Modal -->
+    <div class="modal-backdrop" id="journal-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="journal-modal-title">New Journal Entry</h3>
+                <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="journal-form">
+                <input type="hidden" id="journal-edit-id">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="journal-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="journal-title" class="form-control" required placeholder="e.g. Breakthrough in discipline">
+                </div>
+                <div class="form-group">
+                    <label>Mood</label>
+                    <select id="journal-mood" class="form-control">
+                        <option value="🔥 On Fire">🔥 On Fire</option>
+                        <option value="⚡ Energetic">⚡ Energetic</option>
+                        <option value="🧘 Focused">🧘 Focused</option>
+                        <option value="⚖️ Balanced">⚖️ Balanced</option>
+                        <option value="🌧️ Tired / Struggling">🌧️ Tired / Struggling</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Biggest Win</label>
+                    <input type="text" id="journal-win" class="form-control" placeholder="What went exceptionally well?">
+                </div>
+                <div class="form-group">
+                    <label>Key Lesson</label>
+                    <input type="text" id="journal-lesson" class="form-control" placeholder="What did you learn today?">
+                </div>
+                <div class="form-group">
+                    <label>Journal Content</label>
+                    <textarea id="journal-content" class="form-control" rows="5" required placeholder="Pour your thoughts here..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Reset Modal -->
+    <div class="modal-backdrop" id="reset-modal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 class="text-danger">Reset All Data?</h3>
+                <button class="icon-btn close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p>This will permanently erase all your progress, check-ins, habits, goals, and journal entries. This action cannot be undone.</p>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-reset-btn">Yes, Reset Everything</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JavaScript Application File -->
+    <script src="script.js"></script>
+</body>
+</html>
